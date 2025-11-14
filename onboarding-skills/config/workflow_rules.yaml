@@ -1,0 +1,468 @@
+# 工作流生成规则配置
+
+# 基础工作流模板
+base_workflow:
+  phases:
+    phase0:
+      name: "环境准备"
+      description: "建立基础工作环境，获取项目访问权限"
+      estimated_hours: 4
+      base_checklist:
+        - id: "git_access"
+          description: "Git仓库访问权限已获得"
+          category: "access"
+        - id: "code_clone"
+          description: "代码已成功clone到本地"
+          category: "setup"
+        - id: "deps_install"
+          description: "项目依赖安装成功"
+          category: "setup"
+        - id: "project_start"
+          description: "项目能正常启动"
+          category: "validation"
+        - id: "basic_access"
+          description: "基础服务访问正常"
+          category: "validation"
+      base_deliverables:
+        - "ENVIRONMENT_CHECK.md"
+        - "DEPENDENCIES.md"
+        - "ACCESS_PERMISSIONS.md"
+
+    phase1:
+      name: "基础诊断"
+      description: "让项目开口说话，建立基础交互能力"
+      estimated_hours: 8
+      base_checklist:
+        - id: "entry_point"
+          description: "程序主入口点已找到"
+          category: "analysis"
+        - id: "config_understand"
+          description: "配置文件结构已理解"
+          category: "analysis"
+        - id: "logging_verify"
+          description: "日志框架和输出已确认"
+          category: "analysis"
+        - id: "deps_mapping"
+          description: "主要外部依赖已识别"
+          category: "analysis"
+        - id: "health_check"
+          description: "基础功能健康检查通过"
+          category: "validation"
+      base_deliverables:
+        - "PROJECT_DIAGNOSIS.md"
+        - "CONFIG_GUIDE.md"
+        - "dependencies.png"
+
+    phase2:
+      name: "架构理解"
+      description: "理解系统架构和技术栈，绘制技术全景图"
+      estimated_hours: 8
+      base_checklist:
+        - id: "tech_stack"
+          description: "技术栈已完全识别"
+          category: "architecture"
+        - id: "arch_pattern"
+          description: "架构模式已理解"
+          category: "architecture"
+        - id: "module_boundary"
+          description: "模块边界和职责已理解"
+          category: "architecture"
+        - id: "data_flow"
+          description: "数据流向已追踪"
+          category: "architecture"
+        - id: "integration_points"
+          description: "所有外部集成点已找出"
+          category: "architecture"
+      base_deliverables:
+        - "TECH_ARCHITECTURE.md"
+        - "modules.png"
+        - "data_flow.png"
+        - "INTEGRATIONS.md"
+
+    phase3:
+      name: "业务理解"
+      description: "理解核心业务流程，选择端到端场景分析"
+      estimated_hours: 8
+      base_checklist:
+        - id: "business_scenarios"
+          description: "3-5个核心业务场景已识别"
+          category: "business"
+        - id: "scenario_select"
+          description: "已选择一个完整场景深入分析"
+          category: "business"
+        - id: "flow_trace"
+          description: "从请求到响应的完整流程已追踪"
+          category: "business"
+        - id: "business_rules"
+          description: "关键业务逻辑和规则已识别"
+          category: "business"
+        - id: "exception_handling"
+          description: "错误处理和边界情况已理解"
+          category: "business"
+      base_deliverables:
+        - "BUSINESS_FLOW.md"
+        - "SCENARIO_ANALYSIS.md"
+        - "BUSINESS_RULES.md"
+        - "sequence_diagram.png"
+
+    phase4:
+      name: "实战验证"
+      description: "通过实际修改验证理解程度，建立改动信心"
+      estimated_hours: 8
+      base_checklist:
+        - id: "task_select"
+          description: "已选择低风险的小改动任务"
+          category: "implementation"
+        - id: "impact_assess"
+          description: "改动的潜在影响范围已评估"
+          category: "implementation"
+        - id: "test_strategy"
+          description: "测试和验证计划已制定"
+          category: "implementation"
+        - id: "implement_change"
+          description: "代码修改已实施"
+          category: "implementation"
+        - id: "verify_result"
+          description: "改动效果已全面验证"
+          category: "validation"
+      base_deliverables:
+        - "CHANGE_PLAN.md"
+        - "IMPACT_ASSESSMENT.md"
+        - "TEST_REPORT.md"
+        - "Pull Request"
+
+    phase5:
+      name: "知识沉淀"
+      description: "整理学习成果，为后续新人提供参考"
+      estimated_hours: 4
+      base_checklist:
+        - id: "docs_organize"
+          description: "所有阶段文档已整理"
+          category: "documentation"
+        - id: "experience_summary"
+          description: "踩坑经验和最佳实践已总结"
+          category: "documentation"
+        - id: "knowledge_share"
+          description: "向团队分享学习成果"
+          category: "collaboration"
+        - id: "improvement_suggest"
+          description: "对项目和流程提出改进建议"
+          category: "collaboration"
+        - id: "next_plan"
+          description: "深入学习计划已制定"
+          category: "planning"
+      base_deliverables:
+        - "ONBOARDING_SUMMARY.md"
+        - "PITFALLS_GUIDE.md"
+        - "IMPROVEMENT_SUGGESTIONS.md"
+        - "知识分享PPT"
+
+# 项目类型特定的工作流调整规则
+project_specific_rules:
+  frontend_react:
+    phase0:
+      additional_checklist:
+        - id: "node_version"
+          description: "Node.js版本兼容性已确认"
+          category: "setup"
+        - id: "npm_registry"
+          description: "npm镜像源已配置"
+          category: "setup"
+        - id: "dev_server"
+          description: "开发服务器能正常启动"
+          category: "validation"
+      additional_deliverables:
+        - "NODE_SETUP_GUIDE.md"
+      time_adjustment: 0
+
+    phase1:
+      additional_checklist:
+        - id: "react_version"
+          description: "React版本和特性已了解"
+          category: "analysis"
+        - id: "build_tools"
+          description: "构建工具配置已理解"
+          category: "analysis"
+        - id: "routing_config"
+          description: "路由配置已找到"
+          category: "analysis"
+      focus_areas:
+        - "组件结构分析"
+        - "状态管理机制"
+        - "构建和打包流程"
+
+    phase2:
+      additional_checklist:
+        - id: "component_hierarchy"
+          description: "组件层次结构已梳理"
+          category: "architecture"
+        - id: "state_management"
+          description: "状态管理方案已理解"
+          category: "architecture"
+        - id: "api_integration"
+          description: "API集成方式已分析"
+          category: "architecture"
+      focus_areas:
+        - "组件设计模式"
+        - "状态提升和共享"
+        - "性能优化策略"
+
+  backend_nodejs:
+    phase0:
+      additional_checklist:
+        - id: "node_version"
+          description: "Node.js版本兼容性已确认"
+          category: "setup"
+        - id: "database_connection"
+          description: "数据库连接已配置"
+          category: "setup"
+        - id: "env_variables"
+          description: "环境变量已配置"
+          category: "setup"
+
+    phase1:
+      additional_checklist:
+        - id: "middleware_chain"
+          description: "中间件链已理解"
+          category: "analysis"
+        - id: "route_structure"
+          description: "路由结构已分析"
+          category: "analysis"
+        - id: "database_schema"
+          description: "数据库结构已了解"
+          category: "analysis"
+      focus_areas:
+        - "Express中间件机制"
+        - "路由和控制器"
+        - "数据库ORM使用"
+
+    phase2:
+      additional_checklist:
+        - id: "api_design"
+          description: "API设计模式已理解"
+          category: "architecture"
+        - id: "authentication"
+          description: "认证授权机制已分析"
+          category: "architecture"
+        - id: "error_handling"
+          description: "错误处理策略已理解"
+          category: "architecture"
+
+  java_spring:
+    phase0:
+      additional_checklist:
+        - id: "java_version"
+          description: "Java版本兼容性已确认"
+          category: "setup"
+        - id: "maven_build"
+          description: "Maven构建成功"
+          category: "setup"
+        - id: "application_profiles"
+          description: "应用配置文件已理解"
+          category: "setup"
+      time_adjustment: 2
+
+    phase1:
+      additional_checklist:
+        - id: "spring_boot_config"
+          description: "Spring Boot配置已理解"
+          category: "analysis"
+        - id: "dependency_injection"
+          description: "依赖注入配置已分析"
+          category: "analysis"
+        - id: "data_source_config"
+          description: "数据源配置已理解"
+          category: "analysis"
+      focus_areas:
+        - "Spring IoC容器"
+        - "自动配置机制"
+        - "JPA/MyBatis使用"
+
+    phase2:
+      additional_checklist:
+        - id: "mvc_pattern"
+          description: "MVC模式实现已理解"
+          category: "architecture"
+        - id: "aop_usage"
+          description: "AOP切面使用已分析"
+          category: "architecture"
+        - id: "security_config"
+          description: "Spring Security配置已理解"
+          category: "architecture"
+
+  python_django:
+    phase0:
+      additional_checklist:
+        - id: "python_version"
+          description: "Python版本兼容性已确认"
+          category: "setup"
+        - id: "virtual_env"
+          description: "虚拟环境已创建"
+          category: "setup"
+        - id: "database_migration"
+          description: "数据库迁移已执行"
+          category: "setup"
+
+    phase1:
+      additional_checklist:
+        - id: "django_settings"
+          description: "Django设置已理解"
+          category: "analysis"
+        - id: "url_patterns"
+          description: "URL路由模式已分析"
+          category: "analysis"
+        - id: "model_structure"
+          description: "模型结构已理解"
+          category: "analysis"
+      focus_areas:
+        - "Django MVT架构"
+        - "ORM模型设计"
+        - "模板系统使用"
+
+  mobile_react_native:
+    phase0:
+      additional_checklist:
+        - id: "react_native_cli"
+          description: "React Native CLI已安装"
+          category: "setup"
+        - id: "ios_simulator"
+          description: "iOS模拟器能正常运行"
+          category: "setup"
+        - id: "android_emulator"
+          description: "Android模拟器能正常运行"
+          category: "setup"
+      time_adjustment: 4
+
+    phase2:
+      additional_checklist:
+        - id: "native_modules"
+          description: "原生模块集成已理解"
+          category: "architecture"
+        - id: "platform_specific"
+          description: "平台特定代码已分析"
+          category: "architecture"
+        - id: "navigation_structure"
+          description: "导航结构已理解"
+          category: "architecture"
+
+  devops_docker:
+    phase0:
+      additional_checklist:
+        - id: "docker_install"
+          description: "Docker已安装并运行"
+          category: "setup"
+        - id: "docker_compose"
+          description: "Docker Compose已安装"
+          category: "setup"
+        - id: "container_registry"
+          description: "容器镜像仓库访问已配置"
+          category: "setup"
+
+    phase1:
+      additional_checklist:
+        - id: "dockerfile_analysis"
+          description: "Dockerfile构建过程已理解"
+          category: "analysis"
+        - id: "compose_services"
+          description: "Docker Compose服务已分析"
+          category: "analysis"
+        - id: "volume_network"
+          description: "数据卷和网络配置已理解"
+          category: "analysis"
+      focus_areas:
+        - "容器化原理"
+        - "多阶段构建"
+        - "服务编排"
+
+# 复杂度调整规则
+complexity_adjustments:
+  low_complexity:
+    time_multiplier: 0.8
+    additional_guidance:
+      - "项目相对简单，可以适当加快学习节奏"
+      - "重点关注核心功能和主要技术点"
+
+  medium_complexity:
+    time_multiplier: 1.0
+    additional_guidance:
+      - "项目复杂度适中，按标准流程进行"
+      - "注意理解架构设计和业务逻辑"
+
+  high_complexity:
+    time_multiplier: 1.5
+    additional_guidance:
+      - "项目复杂度较高，建议分阶段深入学习"
+      - "重点关注系统设计和模块间关系"
+      - "建议寻求有经验同事的指导"
+    additional_phases:
+      phase6:
+        name: "深度分析"
+        description: "深入分析复杂系统的设计原理和优化点"
+        estimated_hours: 8
+        checklist:
+          - id: "performance_analysis"
+            description: "性能瓶颈点已分析"
+            category: "analysis"
+          - id: "scalability_design"
+            description: "可扩展性设计已理解"
+            category: "architecture"
+
+# 团队规模调整规则
+team_size_adjustments:
+  small_team:
+    collaboration_focus:
+      - "直接沟通，快速反馈"
+      - "关注代码质量和文档"
+
+  medium_team:
+    collaboration_focus:
+      - "理解团队分工和协作流程"
+      - "关注代码规范和审查流程"
+    additional_checklist:
+      phase1:
+        - id: "team_structure"
+          description: "团队结构和分工已了解"
+          category: "collaboration"
+
+  large_team:
+    collaboration_focus:
+      - "理解复杂的协作流程"
+      - "关注项目管理和沟通机制"
+    additional_checklist:
+      phase1:
+        - id: "team_structure"
+          description: "团队结构和分工已了解"
+          category: "collaboration"
+        - id: "communication_channels"
+          description: "沟通渠道和流程已了解"
+          category: "collaboration"
+      phase5:
+        - id: "knowledge_transfer"
+          description: "知识传递机制已建立"
+          category: "collaboration"
+
+# 经验水平调整规则
+experience_level_adjustments:
+  beginner:
+    additional_guidance:
+      - "重点关注基础概念和核心流程"
+      - "多动手实践，少理论分析"
+      - "及时寻求帮助，不要独自钻牛角尖"
+    simplified_deliverables:
+      - "简化文档要求，重点记录关键发现"
+      - "更多截图和实际操作记录"
+
+  intermediate:
+    additional_guidance:
+      - "在理解基础的同时，关注架构设计"
+      - "思考为什么这样设计，有什么优缺点"
+      - "尝试提出改进建议"
+
+  advanced:
+    additional_guidance:
+      - "深入分析系统设计和技术选型"
+      - "关注性能、安全、可维护性"
+      - "考虑系统演进和重构机会"
+    additional_deliverables:
+      - "TECHNICAL_DEBT_ANALYSIS.md"
+      - "OPTIMIZATION_OPPORTUNITIES.md"

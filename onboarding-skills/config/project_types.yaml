@@ -1,0 +1,443 @@
+# 项目类型检测配置
+
+project_types:
+  frontend:
+    react:
+      indicators:
+        files:
+          - "package.json"
+          - "src/App.jsx"
+          - "src/App.js"
+          - "src/index.js"
+          - "public/index.html"
+        dependencies:
+          - "react"
+          - "react-dom"
+        optional_dependencies:
+          - "next"
+          - "gatsby"
+          - "@reduxjs/toolkit"
+          - "react-router"
+      characteristics:
+        complexity_factors:
+          - "src/components"
+          - "src/hooks"
+          - "src/context"
+          - "src/redux"
+          - "src/store"
+        architecture_patterns:
+          - "component-based"
+          - "hooks"
+          - "state-management"
+      learning_focus:
+        - "组件生命周期"
+        - "状态管理"
+        - "路由系统"
+        - "Hook使用"
+
+    vue:
+      indicators:
+        files:
+          - "package.json"
+          - "src/App.vue"
+          - "src/main.js"
+          - "public/index.html"
+        dependencies:
+          - "vue"
+        optional_dependencies:
+          - "nuxt"
+          - "vuex"
+          - "vue-router"
+          - "@vue/cli"
+      characteristics:
+        complexity_factors:
+          - "src/components"
+          - "src/views"
+          - "src/store"
+          - "src/router"
+        architecture_patterns:
+          - "component-based"
+          - "single-file-components"
+          - "composition-api"
+      learning_focus:
+        - "Vue实例生命周期"
+        - "组件通信"
+        - "Vuex状态管理"
+        - "路由配置"
+
+    angular:
+      indicators:
+        files:
+          - "package.json"
+          - "angular.json"
+          - "src/app/app.component.ts"
+          - "src/main.ts"
+        dependencies:
+          - "@angular/core"
+          - "@angular/cli"
+        optional_dependencies:
+          - "@angular/router"
+          - "@angular/forms"
+          - "@ngrx/store"
+      characteristics:
+        complexity_factors:
+          - "src/app/modules"
+          - "src/app/services"
+          - "src/app/guards"
+          - "src/app/interceptors"
+        architecture_patterns:
+          - "module-based"
+          - "dependency-injection"
+          - "typescript"
+      learning_focus:
+        - "模块系统"
+        - "依赖注入"
+        - "RxJS"
+        - "TypeScript"
+
+  backend:
+    nodejs:
+      indicators:
+        files:
+          - "package.json"
+          - "server.js"
+          - "app.js"
+          - "index.js"
+        dependencies:
+          - "express"
+          - "koa"
+          - "fastify"
+        optional_dependencies:
+          - "mongoose"
+          - "sequelize"
+          - "prisma"
+          - "socket.io"
+      characteristics:
+        complexity_factors:
+          - "routes/"
+          - "controllers/"
+          - "middleware/"
+          - "models/"
+        architecture_patterns:
+          - "mvc"
+          - "middleware-based"
+          - "event-driven"
+      learning_focus:
+        - "中间件机制"
+        - "路由系统"
+        - "异步编程"
+        - "数据库集成"
+
+    python_django:
+      indicators:
+        files:
+          - "manage.py"
+          - "requirements.txt"
+          - "settings.py"
+          - "urls.py"
+        dependencies:
+          - "Django"
+        optional_dependencies:
+          - "djangorestframework"
+          - "celery"
+          - "channels"
+      characteristics:
+        complexity_factors:
+          - "apps/"
+          - "models.py"
+          - "views.py"
+          - "serializers.py"
+        architecture_patterns:
+          - "mvt"
+          - "orm-based"
+          - "app-based"
+      learning_focus:
+        - "MVT架构"
+        - "Django ORM"
+        - "中间件系统"
+        - "REST API"
+
+    python_flask:
+      indicators:
+        files:
+          - "app.py"
+          - "requirements.txt"
+          - "config.py"
+        dependencies:
+          - "Flask"
+        optional_dependencies:
+          - "Flask-SQLAlchemy"
+          - "Flask-Login"
+          - "Flask-WTF"
+      characteristics:
+        complexity_factors:
+          - "blueprints/"
+          - "models/"
+          - "views/"
+          - "templates/"
+        architecture_patterns:
+          - "micro-framework"
+          - "blueprint-based"
+          - "jinja2-templates"
+      learning_focus:
+        - "路由装饰器"
+        - "Blueprint组织"
+        - "模板引擎"
+        - "扩展集成"
+
+    java_spring:
+      indicators:
+        files:
+          - "pom.xml"
+          - "build.gradle"
+          - "src/main/java"
+          - "application.properties"
+          - "application.yml"
+        dependencies:
+          - "spring-boot-starter"
+          - "spring-web"
+        optional_dependencies:
+          - "spring-data-jpa"
+          - "spring-security"
+          - "spring-cloud"
+      characteristics:
+        complexity_factors:
+          - "src/main/java/*/controller"
+          - "src/main/java/*/service"
+          - "src/main/java/*/repository"
+          - "src/main/java/*/config"
+        architecture_patterns:
+          - "mvc"
+          - "dependency-injection"
+          - "annotation-based"
+      learning_focus:
+        - "IoC容器"
+        - "AOP切面"
+        - "数据访问层"
+        - "安全配置"
+
+    golang:
+      indicators:
+        files:
+          - "go.mod"
+          - "main.go"
+          - "go.sum"
+        dependencies:
+          - "gin-gonic/gin"
+          - "gorilla/mux"
+          - "fiber"
+        optional_dependencies:
+          - "gorm"
+          - "echo"
+          - "beego"
+      characteristics:
+        complexity_factors:
+          - "cmd/"
+          - "internal/"
+          - "pkg/"
+          - "api/"
+        architecture_patterns:
+          - "package-based"
+          - "interface-oriented"
+          - "concurrent"
+      learning_focus:
+        - "包管理"
+        - "并发模式"
+        - "接口设计"
+        - "HTTP服务"
+
+    csharp_dotnet:
+      indicators:
+        files:
+          - "*.csproj"
+          - "*.sln"
+          - "Program.cs"
+          - "Startup.cs"
+          - "appsettings.json"
+        dependencies:
+          - "Microsoft.AspNetCore"
+          - "Microsoft.EntityFrameworkCore"
+        optional_dependencies:
+          - "Microsoft.AspNetCore.Identity"
+          - "AutoMapper"
+          - "Serilog"
+      characteristics:
+        complexity_factors:
+          - "Controllers/"
+          - "Services/"
+          - "Models/"
+          - "Data/"
+        architecture_patterns:
+          - "mvc"
+          - "dependency-injection"
+          - "middleware-based"
+      learning_focus:
+        - "依赖注入"
+        - "EF Core"
+        - "Web API"
+        - "身份认证"
+
+  mobile:
+    react_native:
+      indicators:
+        files:
+          - "package.json"
+          - "index.js"
+          - "App.js"
+          - "android/"
+          - "ios/"
+        dependencies:
+          - "react-native"
+        optional_dependencies:
+          - "@react-navigation/native"
+          - "redux"
+          - "expo"
+      characteristics:
+        complexity_factors:
+          - "src/screens"
+          - "src/components"
+          - "src/navigation"
+          - "src/services"
+        architecture_patterns:
+          - "component-based"
+          - "bridge-based"
+          - "platform-specific"
+      learning_focus:
+        - "组件开发"
+        - "导航系统"
+        - "原生模块集成"
+        - "平台适配"
+
+    flutter:
+      indicators:
+        files:
+          - "pubspec.yaml"
+          - "lib/main.dart"
+          - "android/"
+          - "ios/"
+        dependencies:
+          - "flutter"
+        optional_dependencies:
+          - "provider"
+          - "bloc"
+          - "dio"
+      characteristics:
+        complexity_factors:
+          - "lib/screens"
+          - "lib/widgets"
+          - "lib/models"
+          - "lib/services"
+        architecture_patterns:
+          - "widget-based"
+          - "reactive"
+          - "declarative"
+      learning_focus:
+        - "Widget系统"
+        - "状态管理"
+        - "异步编程"
+        - "平台集成"
+
+  devops:
+    docker:
+      indicators:
+        files:
+          - "Dockerfile"
+          - "docker-compose.yml"
+          - ".dockerignore"
+        optional_files:
+          - "docker-compose.override.yml"
+          - "docker-compose.prod.yml"
+      characteristics:
+        complexity_factors:
+          - "多阶段构建"
+          - "服务编排"
+          - "网络配置"
+          - "卷管理"
+        architecture_patterns:
+          - "containerized"
+          - "microservices"
+          - "orchestrated"
+      learning_focus:
+        - "镜像构建"
+        - "容器编排"
+        - "网络配置"
+        - "数据持久化"
+
+    kubernetes:
+      indicators:
+        files:
+          - "*.yaml"
+          - "*.yml"
+          - "kustomization.yaml"
+          - "helm/"
+        patterns:
+          - "apiVersion: apps/v1"
+          - "kind: Deployment"
+          - "kind: Service"
+      characteristics:
+        complexity_factors:
+          - "多个命名空间"
+          - "自定义资源"
+          - "Operator模式"
+          - "Helm Charts"
+        architecture_patterns:
+          - "declarative"
+          - "controller-based"
+          - "resource-oriented"
+      learning_focus:
+        - "资源管理"
+        - "服务发现"
+        - "配置管理"
+        - "监控日志"
+
+# 复杂度评估规则
+complexity_assessment:
+  factors:
+    file_count:
+      low: "<50"
+      medium: "50-200"
+      high: ">200"
+
+    dependency_count:
+      low: "<10"
+      medium: "10-30"
+      high: ">30"
+
+    architecture_complexity:
+      low: "单体应用"
+      medium: "模块化应用"
+      high: "微服务/分布式"
+
+    team_size:
+      small: "1-3人"
+      medium: "4-10人"
+      large: ">10人"
+
+# 学习路径配置
+learning_paths:
+  beginner:
+    focus: "基础概念和核心流程"
+    phases:
+      - "环境搭建"
+      - "基础运行"
+      - "简单修改"
+      - "测试验证"
+
+  intermediate:
+    focus: "架构理解和业务逻辑"
+    phases:
+      - "环境准备"
+      - "架构分析"
+      - "业务理解"
+      - "功能开发"
+      - "集成测试"
+
+  advanced:
+    focus: "系统设计和优化改进"
+    phases:
+      - "全面诊断"
+      - "架构深入"
+      - "性能分析"
+      - "系统优化"
+      - "技术改进"
+      - "知识传承"

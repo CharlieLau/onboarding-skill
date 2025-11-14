@@ -1,0 +1,15 @@
+# Project Onboarding Assistant - Python Dependencies
+
+# 核心依赖
+PyYAML>=6.0
+requests>=2.25.0
+
+# 可选依赖 (用于增强功能)
+# pathlib2>=2.3.0  # Python 3.7+ 已内置pathlib
+# dataclasses>=0.8  # Python 3.7+ 已内置dataclasses
+
+# 开发和测试依赖 (可选)
+# pytest>=6.0.0
+# pytest-cov>=2.10.0
+# black>=21.0.0
+# flake8>=3.8.0
